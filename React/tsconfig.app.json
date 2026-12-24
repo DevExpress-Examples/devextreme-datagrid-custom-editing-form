@@ -6,6 +6,7 @@
     "useDefineForClassFields": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
+    "types": ["vitest/globals"],
     "skipLibCheck": true,
     /* Bundler mode */
     "moduleResolution": "bundler",

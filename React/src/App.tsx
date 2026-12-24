@@ -2,7 +2,7 @@ import React, {
   useCallback, useState, useMemo, useRef,
 } from 'react';
 
-import 'devextreme/dist/css/dx.light.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.css';
 import './App.css';
 
 import DataGrid, {

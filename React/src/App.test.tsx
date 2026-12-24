@@ -1,8 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import App from './App.tsx';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('renders the DevExtreme widget', () => {
+  const { container } = render(<App />);
+  expect(container.querySelector('.dx-widget')).toBeInTheDocument();
 });
