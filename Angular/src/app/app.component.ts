@@ -1,4 +1,4 @@
-import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ViewChild, signal } from '@angular/core';
 import { DxDataGridComponent } from 'devextreme-angular';
 
 import validationEngine from 'devextreme/ui/validation_engine';
@@ -17,7 +17,6 @@ interface PositionEditorOptions {
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   providers: [Employee, Service],
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 
@@ -28,11 +27,11 @@ export class AppComponent {
 
   employeeStore: ArrayStore;
 
-  formData: Employee = {} as Employee;
+  readonly formData = signal<Employee>({} as Employee);
 
-  isNewRecord = true;
+  readonly isNewRecord = signal(true);
 
-  visible = false;
+  readonly visible = signal(false);
 
   positionEditorOptions: PositionEditorOptions;
 
@@ -67,13 +66,13 @@ export class AppComponent {
   }
 
   showPopup = (isNewRecord: boolean, formData: Employee): void => {
-    this.formData = formData;
-    this.isNewRecord = isNewRecord;
-    this.visible = true;
+    this.formData.set(formData);
+    this.isNewRecord.set(isNewRecord);
+    this.visible.set(true);
   };
 
   hidePopup = (): void => {
-    this.visible = false;
+    this.visible.set(false);
   };
 
   confirmChanges = (): void => {
@@ -81,10 +80,10 @@ export class AppComponent {
 
     if (!result.isValid) return;
 
-    if (this.isNewRecord) {
-      this.employeeStore.insert(this.formData).catch(() => {});
+    if (this.isNewRecord()) {
+      this.employeeStore.insert(this.formData()).catch(() => {});
     } else {
-      this.employeeStore.update(this.formData.ID, this.formData).catch(() => {});
+      this.employeeStore.update(this.formData().ID, this.formData()).catch(() => {});
     }
 
     this.grid.instance.refresh(true).catch(() => {});

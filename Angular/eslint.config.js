@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 export default [
   {
-    ignores: ['node_modules/**', 'eslint.config.js', 'dist/**', '.angular/**', 'ngcc.config.js', 'stylelint.config.mjs'],
+    ignores: ['node_modules/**', 'eslint.config.js', 'dist/**', '.angular/**', 'stylelint.config.mjs'],
   },
   ...spellCheck,
   ...angularConfig,
