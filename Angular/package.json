@@ -21,8 +21,6 @@
     "@angular/core": "^22.3.4",
     "@angular/forms": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
-    "@angular/platform-browser-dynamic": "^22.3.4",
-    "@angular/router": "^22.3.4",
     "devextreme": "26.2.3",
     "devextreme-angular": "26.2.3",
     "rxjs": "~7.8.0",

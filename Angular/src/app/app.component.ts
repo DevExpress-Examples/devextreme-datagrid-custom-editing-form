@@ -1,5 +1,16 @@
-import { Component, ViewChild, signal } from '@angular/core';
-import { DxDataGridComponent } from 'devextreme-angular';
+import {
+  Component, inject, signal, viewChild,
+} from '@angular/core';
+import {
+  DxButtonModule,
+  DxDataGridComponent,
+  DxDataGridModule,
+  DxFormModule,
+  DxPopupModule,
+  DxSelectBoxModule,
+  DxTextAreaModule,
+  DxTooltipModule,
+} from 'devextreme-angular';
 
 import validationEngine from 'devextreme/ui/validation_engine';
 
@@ -17,11 +28,19 @@ interface PositionEditorOptions {
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   providers: [Employee, Service],
-  standalone: false,
+  imports: [
+    DxButtonModule,
+    DxDataGridModule,
+    DxFormModule,
+    DxPopupModule,
+    DxSelectBoxModule,
+    DxTextAreaModule,
+    DxTooltipModule,
+  ],
 })
 
 export class AppComponent {
-  @ViewChild('grid', { static: false }) grid!: DxDataGridComponent;
+  readonly grid = viewChild.required<DxDataGridComponent>('grid');
 
   employees: Employee[];
 
@@ -54,7 +73,9 @@ export class AppComponent {
 
   readonly validationGroupName = 'gridForm';
 
-  constructor(service: Service) {
+  constructor() {
+    const service = inject(Service);
+
     this.employees = service.getEmployees();
 
     this.employeeStore = new ArrayStore({
@@ -86,7 +107,7 @@ export class AppComponent {
       this.employeeStore.update(this.formData().ID, this.formData()).catch(() => {});
     }
 
-    this.grid.instance.refresh(true).catch(() => {});
+    this.grid().instance.refresh(true).catch(() => {});
     this.hidePopup();
   };
 
